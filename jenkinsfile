@@ -1,0 +1,44 @@
+pipeline {
+    agent any // This defines where the pipeline runs (on any available agent/worker node)
+    
+    environment {
+        // Define environment variables (optional)
+        MY_VAR = 'value'
+    }
+
+    stages {
+        stage('Build') {
+            steps {
+                echo 'Building the application...'
+                // Example: Running a build command
+                sh './build.sh'  // assuming you have a script to build your project
+            }
+        }
+        
+        stage('Test') {
+            steps {
+                echo 'Running tests...'
+                // Example: Running tests
+                sh './run_tests.sh'  // assuming you have a script to run tests
+            }
+        }
+        
+        stage('Deploy') {
+            steps {
+                echo 'Deploying the application...'
+                // Example: Deploying your application
+                sh './deploy.sh'  // assuming you have a deployment script
+            }
+        }
+    }
+    
+    post {
+        success {
+            echo 'Build and deployment were successful!'
+        }
+        
+        failure {
+            echo 'Build or deployment failed. Investigate the issues.'
+        }
+    }
+}
